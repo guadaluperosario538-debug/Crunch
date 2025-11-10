@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Realizar Pedido - Tienda Crunch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="logo.png" alt="Logo Tienda Crunch" height="200">
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li class="dropdown">
+          <a href="#">Menú ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="clasicas.html">CLÁSICAS</a></li>
+            <li><a href="picantes.html">PICANTES</a></li>
+            <li><a href="formas.html">FORMAS Y ESTILOS</a></li>
+            
+          </ul>
+        </li>
+        <li><a href="pedidos.html">PEDIDOS</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>🛒 Realizar Pedido</h1>
+    <p>Completa tus datos y confirma tu pedido.</p>
+
+    <form id="pedidoForm" action="https://formspree.io/f/mldaeeop" method="POST">
+      <label for="producto">Producto:</label>
+      <input type="text" id="producto" name="producto" readonly>
+
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="telefono">Teléfono:</label>
+      <input type="tel" id="telefono" name="telefono" required>
+
+      <label for="direccion">Dirección de Entrega:</label>
+      <input type="text" id="direccion" name="direccion" required>
+
+      <label for="pago">Modo de Pago:</label>
+      <select id="pago" name="pago" required>
+        <option value="">Seleccione...</option>
+        <option value="Efectivo">Efectivo</option>
+        <option value="Tarjeta">Tarjeta</option>
+        <option value="Transferencia">Transferencia</option>
+      </select>
+
+      <label for="detalles">Detalles Adicionales:</label>
+      <textarea id="detalles" name="detalles" placeholder="Ej: Horario de entrega, instrucciones especiales..."></textarea>
+
+      <button type="submit" class="btn">Enviar Pedido</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2025 Tienda Crunch - Sopachuy</p>
+  </footer>
+
+  <script>
+    // Capturar el producto desde la URL y colocarlo en el input
+    const params = new URLSearchParams(window.location.search);
+    const producto = params.get('producto');
+    if(producto) {
+      document.getElementById('producto').value = decodeURIComponent(producto);
+    }
+  </script>
+</body>
+</html>
